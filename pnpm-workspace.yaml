@@ -1,0 +1,6 @@
+minimumReleaseAge: 1440
+lockfileIncludeTarballUrl: false
+strictDepBuilds: false
+allowBuilds:
+  esbuild: set this to true or false
+trustLockfile: true

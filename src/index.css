@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* 深色金融终端调色板（全站默认） */
+    --background: 216 33% 6%;        /* #0A0E14 */
+    --foreground: 219 30% 93%;       /* #E6EAF2 */
+
+    --card: 218 33% 10%;             /* #111721 */
+    --card-foreground: 219 30% 93%;
+
+    --popover: 219 32% 13%;          /* #161D2B */
+    --popover-foreground: 219 30% 93%;
+
+    --primary: 40 78% 60%;           /* #E8B44A 琥珀金 */
+    --primary-foreground: 216 33% 6%;
+
+    --secondary: 218 31% 14%;        /* #151C29 */
+    --secondary-foreground: 219 30% 93%;
+
+    --muted: 218 31% 12%;
+    --muted-foreground: 218 13% 60%; /* #8A94A6 */
+
+    --accent: 205 78% 60%;           /* #4AA8E8 青蓝 */
+    --accent-foreground: 216 33% 6%;
+
+    --destructive: 0 84% 65%;        /* #F05A5A */
+    --destructive-foreground: 216 33% 6%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 40 78% 60%;
+
+    --stock-up: 0 84% 65%;           /* 涨红 #F05A5A */
+    --stock-down: 155 60% 47%;       /* 跌绿 #2FBF7F */
+    --stock-flat: 218 13% 60%;
+
+    --success: 155 60% 47%;
+    --warning: 40 78% 60%;
+    --info: 205 78% 60%;
+
+    --chart-1: 40 78% 60%;
+    --chart-2: 205 78% 60%;
+    --chart-3: 155 60% 47%;
+    --chart-4: 0 84% 65%;
+    --chart-5: 218 13% 60%;
+
+    --sidebar-background: 217 36% 8%; /* #0D131C */
+    --sidebar-foreground: 219 30% 93%;
+    --sidebar-primary: 40 78% 60%;
+    --sidebar-primary-foreground: 216 33% 6%;
+    --sidebar-accent: 218 31% 14%;
+    --sidebar-accent-foreground: 219 30% 93%;
+    --sidebar-border: 220 20% 16%;
+    --sidebar-ring: 40 78% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(40 78% 60%), hsl(40 78% 52%));
+    --shadow-card: inset 0 1px 0 rgba(255,255,255,0.03), 0 1px 2px rgba(0,0,0,0.45);
+    --shadow-hover: 0 8px 24px -12px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.04);
+  }
+
+  .dark {
+    --background: 216 33% 6%;
+    --foreground: 219 30% 93%;
+    --card: 218 33% 10%;
+    --card-foreground: 219 30% 93%;
+    --popover: 219 32% 13%;
+    --popover-foreground: 219 30% 93%;
+    --primary: 40 78% 60%;
+    --primary-foreground: 216 33% 6%;
+    --secondary: 218 31% 14%;
+    --secondary-foreground: 219 30% 93%;
+    --muted: 218 31% 12%;
+    --muted-foreground: 218 13% 60%;
+    --accent: 205 78% 60%;
+    --accent-foreground: 216 33% 6%;
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 216 33% 6%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 40 78% 60%;
+    --sidebar-background: 217 36% 8%;
+    --sidebar-foreground: 219 30% 93%;
+    --sidebar-primary: 40 78% 60%;
+    --sidebar-primary-foreground: 216 33% 6%;
+    --sidebar-accent: 218 31% 14%;
+    --sidebar-accent-foreground: 219 30% 93%;
+    --sidebar-border: 220 20% 16%;
+    --sidebar-ring: 40 78% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* 固定视口布局：应用外壳锚定真实视口，仅内容区内部滚动 */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html,
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(900px 520px at 12% -8%, hsl(40 78% 60% / 0.03), transparent 62%),
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: auto, 24px 24px, 24px 24px;
+    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* 金融数字专用对齐 */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .num {
+    font-family: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 卡片实体感：描边 + 极轻内阴影 + 底部微渐变 */
+  .card-surface {
+    background-image: linear-gradient(180deg, #131a26, #0f151f);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 表格统一质感 */
+  table thead th {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: hsl(var(--muted-foreground));
+    font-weight: 500;
+  }
+  table tbody tr {
+    border-color: rgba(255, 255, 255, 0.04);
+  }
+  table tbody tr:hover {
+    background-color: #151c29;
+  }
+  table tbody td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 3px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.4);
+  }
+}
+
+/* 移动端表格：首列（名称）吸附，避免横向滚动时丢失上下文 */
+@media (max-width: 767px) {
+  table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background-color: #111721;
+  }
+  table tbody td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: #111721;
+  }
+}
+
+body { overscroll-behavior-y: none; }
